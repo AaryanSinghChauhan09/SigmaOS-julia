@@ -12,6 +12,18 @@ cargo test
 
 GPL-3.0-or-later
 
+
+## Commands
+
+```sh
+usage: sigmaos-julia <command> [args]
+commands:
+  parse <Project.toml>   parse a Julia project file
+  deps <Project.toml>    list dependency names
+```
+
+Run `sigmaos-julia --help` (or with no arguments) for usage.
+
 ## See Also
 
 Related SigmaOS **data-science** repositories:
