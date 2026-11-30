@@ -136,4 +136,127 @@ CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
         // Assert
         assert_eq!(names, vec!["CSV", "DataFrames"]);
     }
+
+    #[test]
+    fn test_missing_uuid_error() {
+        // Arrange
+        let toml = r#"name = "TestPackage""#;
+
+        // Act
+        let result = JuliaProject::from_toml_str(toml);
+
+        // Assert
+        assert_eq!(result, Err(JuliaError::MissingUuid));
+    }
+
+    #[test]
+    fn test_empty_package_name_error() {
+        // Arrange
+        let toml = r#"
+name = "  "
+uuid = "12345678-1234-1234-1234-123456789abc"
+"#;
+
+        // Act
+        let result = JuliaProject::from_toml_str(toml);
+
+        // Assert
+        assert_eq!(result, Err(JuliaError::EmptyPackageName));
+    }
+
+    #[test]
+    fn test_default_version() {
+        // Arrange
+        let toml = r#"
+name = "Test"
+uuid = "12345678-1234-1234-1234-123456789abc"
+"#;
+
+        // Act
+        let project = JuliaProject::from_toml_str(toml).unwrap();
+
+        // Assert
+        assert_eq!(project.version, "0.1.0");
+    }
+
+    #[test]
+    fn test_dependencies_section() {
+        // Arrange
+        let toml = r#"
+name = "Test"
+uuid = "12345678-1234-1234-1234-123456789abc"
+
+[deps]
+Package1 = "uuid1"
+Package2 = "uuid2"
+Package3 = "uuid3"
+"#;
+
+        // Act
+        let project = JuliaProject::from_toml_str(toml).unwrap();
+
+        // Assert
+        assert_eq!(project.dependencies.len(), 3);
+        assert!(project.dependencies.contains_key("Package1"));
+        assert!(project.dependencies.contains_key("Package2"));
+        assert!(project.dependencies.contains_key("Package3"));
+    }
+
+    #[test]
+    fn test_dependencies_section_alias() {
+        // Arrange
+        let toml = r#"
+name = "Test"
+uuid = "12345678-1234-1234-1234-123456789abc"
+
+[dependencies]
+Package1 = "uuid1"
+"#;
+
+        // Act
+        let project = JuliaProject::from_toml_str(toml).unwrap();
+
+        // Assert
+        assert_eq!(project.dependencies.len(), 1);
+        assert!(project.dependencies.contains_key("Package1"));
+    }
+
+    #[test]
+    fn test_no_dependencies() {
+        // Arrange
+        let toml = r#"
+name = "Test"
+uuid = "12345678-1234-1234-1234-123456789abc"
+"#;
+
+        // Act
+        let project = JuliaProject::from_toml_str(toml).unwrap();
+
+        // Assert
+        assert!(project.dependencies.is_empty());
+    }
+
+    #[test]
+    fn test_parse_toml_kv() {
+        // Arrange / Act / Assert
+        assert_eq!(parse_toml_kv("key = \"value\""), Some(("key", "value")));
+        assert_eq!(parse_toml_kv("key=value"), Some(("key", "value")));
+        assert_eq!(parse_toml_kv("no equals sign"), None);
+    }
+
+    #[test]
+    fn test_dependency_names_empty() {
+        // Arrange
+        let toml = r#"
+name = "Test"
+uuid = "12345678-1234-1234-1234-123456789abc"
+"#;
+        let project = JuliaProject::from_toml_str(toml).unwrap();
+
+        // Act
+        let names = project.dependency_names();
+
+        // Assert
+        assert!(names.is_empty());
+    }
 }
