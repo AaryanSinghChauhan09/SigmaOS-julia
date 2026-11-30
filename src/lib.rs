@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 
-use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use thiserror::Error;
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -72,7 +72,12 @@ impl JuliaProject {
             return Err(JuliaError::EmptyPackageName);
         }
 
-        Ok(Self { name, uuid, version, dependencies })
+        Ok(Self {
+            name,
+            uuid,
+            version,
+            dependencies,
+        })
     }
 
     pub fn dependency_names(&self) -> Vec<&str> {
