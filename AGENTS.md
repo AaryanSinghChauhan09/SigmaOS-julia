@@ -16,3 +16,7 @@ Julia package registry reader and Project.toml parser in Rust.
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-julia-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
