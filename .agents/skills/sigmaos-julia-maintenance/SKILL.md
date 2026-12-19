@@ -1,6 +1,6 @@
 ---
 name: sigmaos-julia-maintenance
-description: Maintain SigmaOS-julia (system): Julia package registry reader and Project.toml parser in Rust
+description: "Maintain SigmaOS-julia (system): Julia package registry reader and Project.toml parser in Rust"
 ---
 
 # SigmaOS-julia Maintenance & Parity Skill
