@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-julia
 - **Description:** Julia package registry reader and Project.toml parser in Rust
-- **Implementation:** Rust crate — 2 source file(s), ~327 LOC
+- **Implementation:** Rust — 2 source file(s), ~327 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
