@@ -4,7 +4,7 @@ Julia package registry reader and Project.toml parser in Rust
 
 ## Overview
 
-`SigmaOS-julia` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-julia` — Julia package registry reader and Project.toml parser in Rust. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
