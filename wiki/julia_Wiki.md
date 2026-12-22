@@ -6,7 +6,7 @@ Julia package registry reader and Project.toml parser in Rust
 
 SigmaOS-julia is a SigmaOS component. **Language:** rust · **Category:** data-science
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-julia`
 
 **Depends on:** (none)
 
