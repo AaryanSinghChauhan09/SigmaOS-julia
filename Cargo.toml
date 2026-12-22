@@ -3,7 +3,7 @@ name = "sigmaos-julia"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Project"]
-description = "Julia package registry reader — Project.toml parser in Rust"
+description = "Julia package registry reader and Project.toml parser in Rust"
 license = "GPL-3.0-or-later"
 readme = "README.md"
 
