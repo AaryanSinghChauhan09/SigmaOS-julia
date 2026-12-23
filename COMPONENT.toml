@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-julia"
 description = "Julia package registry reader and Project.toml parser in Rust"
-category = "data-science"
+category = "Applications"
 license = "GPL-3.0-or-later"
 language = "rust"
 
